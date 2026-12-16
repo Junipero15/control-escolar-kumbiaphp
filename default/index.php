@@ -17,4 +17,5 @@
  */
 
 // Carga el index.php de public
-define('URL', 'http://' . $_SERVER['HTTP_HOST'] . PUBLIC_PATH);
+define('URL', 'http://' . $_SERVER
+    ['HTTP_HOST'] . PUBLIC_PATH);

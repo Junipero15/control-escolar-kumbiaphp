@@ -1,54 +1,12 @@
-<nav class="mt-2" aria-label="Main navigation">
-    <!--begin::Sidebar Menu-->
-    <ul
-            class="nav sidebar-menu flex-column"
-            data-lte-toggle="treeview"
-            data-accordion="false"
-            id="navigation"
-    >
-        <li class="nav-item menu-open">
-            <a href="#" class="nav-link active">
-                <i class="nav-icon bi bi-speedometer"></i>
-                <p>
-                    Catálogos
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                </p>
-            </a>
-            <ul class="nav nav-treeview">
-                <li class="nav-item">
-                    <?= Html::link('carreras', '<i class="nav-icon bi bi-circle"></i><p>Carreras</p>', 'class="nav-link"') ?>
-                </li>
-                <li class="nav-item">
-                    <?= Html::link('departamentos', '<i class="nav-icon bi bi-circle"></i><p>Departamentos</p>', 'class="nav-link"') ?>
-                </li>
-                <li class="nav-item">
-                    <?= Html::link('periodos', '<i class="nav-icon bi bi-circle"></i><p>Periodos</p>', 'class="nav-link"') ?>
-                </li>
-                <li class="nav-item">
-                    <?= Html::link('aulas', '<i class="nav-icon bi bi-circle"></i><p>Aulas</p>', 'class="nav-link"') ?>
-                </li>
-                <li class="nav-item">
-                    <?= Html::link('materias', '<i class="nav-icon bi bi-circle"></i><p>Materias</p>', 'class="nav-link"') ?>
-                </li>
-            </ul>
-        </li>
-
-        <li class="nav-header">CONTROL ESCOLAR</li>
-        <li class="nav-item">
-            <?= Html::link('alumnos', '<i class="nav-icon bi bi-people"></i><p>Alumnos</p>', 'class="nav-link"') ?>
-        </li>
-        <li class="nav-item">
-            <?= Html::link('docentes', '<i class="nav-icon bi bi-person-badge"></i><p>Docentes</p>', 'class="nav-link"') ?>
-        </li>
-        <li class="nav-item">
-            <?= Html::link('grupos', '<i class="nav-icon bi bi-collection"></i><p>Grupos</p>', 'class="nav-link"') ?>
-        </li>
-        <li class="nav-item">
-            <?= Html::link('inscripciones', '<i class="nav-icon bi bi-clipboard-check"></i><p>Inscripciones</p>', 'class="nav-link"') ?>
-        </li>
-        <li class="nav-item">
-            <?= Html::link('calificaciones', '<i class="nav-icon bi bi-star"></i><p>Calificaciones</p>', 'class="nav-link"') ?>
-        </li>
-    </ul>
-    <!--end::Sidebar Menu-->
-</nav>
+<ul class="navbar-nav ms-auto mb-2 mb-xl-0 gap-1">
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>carreras"><i class="bi bi-award me-1"></i>Carreras</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>departamentos"><i class="bi bi-building me-1"></i>Departamentos</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>periodos"><i class="bi bi-calendar3 me-1"></i>Periodos</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>aulas"><i class="bi bi-door-open me-1"></i>Aulas</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>materias"><i class="bi bi-book me-1"></i>Materias</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>alumnos"><i class="bi bi-people me-1"></i>Alumnos</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>docentes"><i class="bi bi-person-badge me-1"></i>Docentes</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>grupos"><i class="bi bi-collection me-1"></i>Grupos</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>inscripciones"><i class="bi bi-card-checklist me-1"></i>Inscripciones</a></li>
+    <li class="nav-item"><a class="nav-link" href="<?= URL ?>calificaciones"><i class="bi bi-bar-chart-line me-1"></i>Calificaciones</a></li>
+</ul>
