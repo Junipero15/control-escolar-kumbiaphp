@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,23 +10,29 @@
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
     <style>
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: #f4f6f9;
+            font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+            background-color: #181c20;
+            color: #e2e8f0;
         }
         .app-header {
-            min-height: 48px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #dee2e6;
+            min-height: 50px;
+            background-color: #1f2429 !important;
+            border-bottom: 1px solid #343a40 !important;
+        }
+        .app-sidebar {
+            background-color: #191d21 !important;
+            border-right: 1px solid #343a40;
         }
         .card {
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e2e8f0;
+            background-color: #212529 !important;
+            border: 1px solid #343a40 !important;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
         }
         .card-header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 1rem 1.25rem;
+            background-color: #262b30 !important;
+            border-bottom: 1px solid #343a40 !important;
+            padding: 0.9rem 1.25rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -34,65 +40,103 @@
             gap: 0.5rem;
         }
         .card-title {
-            font-weight: 700;
-            font-size: 1.2rem;
+            font-weight: 600;
+            font-size: 1.15rem;
             margin: 0;
-            color: #1e293b;
+            color: #f8f9fa;
         }
-        /* Tablas con divisiones marcadas en filas y columnas */
-        table.table {
+        /* Divisiones forzadas en TODAS las tablas */
+        table, table.table, .dataTable {
             width: 100% !important;
             border-collapse: collapse !important;
-            border: 1px solid #cbd5e1 !important;
+            border: 1px solid #495057 !important;
+            background-color: #212529 !important;
+            color: #f8f9fa !important;
             margin-top: 0.5rem !important;
         }
-        table.table thead th {
-            background-color: #e2e8f0 !important;
-            color: #1e293b !important;
-            font-weight: 700;
+        table thead th, table.table thead th, .dataTable thead th {
+            background-color: #2b3035 !important;
+            color: #ffffff !important;
+            font-weight: 600;
             font-size: 0.82rem;
             text-transform: uppercase;
             letter-spacing: 0.03em;
-            border: 1px solid #cbd5e1 !important;
+            border: 1px solid #495057 !important;
             padding: 0.75rem 0.9rem !important;
             white-space: nowrap;
         }
-        table.table tbody td {
-            border: 1px solid #cbd5e1 !important;
-            padding: 0.7rem 0.9rem !important;
+        table tbody td, table.table tbody td, .dataTable tbody td {
+            border: 1px solid #495057 !important;
+            padding: 0.65rem 0.9rem !important;
             vertical-align: middle;
             font-size: 0.9rem;
+            color: #e9ecef !important;
         }
-        table.table tbody tr:nth-child(even) {
-            background-color: #f8fafc !important;
+        table tbody tr:nth-child(even) td {
+            background-color: #262b30 !important;
         }
-        table.table tbody tr:hover {
-            background-color: #eff6ff !important;
+        table tbody tr:hover td {
+            background-color: #2f353b !important;
+        }
+        /* Botones Bootstrap bien alineados */
+        .btn {
+            border-radius: 6px !important;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        table td .btn {
+            padding: 0.28rem 0.6rem !important;
+            font-size: 0.82rem !important;
+            margin: 2px;
+        }
+        /* Formularios en modo oscuro */
+        .form-control, .form-select, input[type="text"], input[type="number"], input[type="email"], input[type="date"], select, textarea {
+            background-color: #2b3035 !important;
+            color: #ffffff !important;
+            border: 1px solid #495057 !important;
+            border-radius: 6px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25) !important;
+        }
+        /* Controles de DataTables */
+        .dataTables_wrapper .dataTables_filter input,
+        .dataTables_wrapper .dataTables_length select {
+            background-color: #2b3035 !important;
+            color: #ffffff !important;
+            border: 1px solid #495057 !important;
+            border-radius: 6px;
+            padding: 0.25rem 0.5rem;
         }
     </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
 <div class="app-wrapper">
-    <nav class="app-header navbar navbar-expand bg-body">
+    <!-- Barra superior AdminLTE limpia -->
+    <nav class="app-header navbar navbar-expand">
         <div class="container-fluid">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                    <a class="nav-link text-light" data-lte-toggle="sidebar" href="#" role="button">
                         <i class="bi bi-list fs-5"></i>
                     </a>
                 </li>
                 <li class="nav-item d-none d-sm-inline-block">
-                    <span class="nav-link fw-semibold text-secondary">Sistema de Control Escolar</span>
+                    <span class="nav-link fw-semibold text-light">Sistema de Control Escolar</span>
                 </li>
             </ul>
         </div>
     </nav>
 
-    <aside class="app-sidebar bg-dark shadow" data-bs-theme="dark">
-        <div class="sidebar-brand">
+    <!-- Barra lateral desplegable AdminLTE -->
+    <aside class="app-sidebar shadow" data-bs-theme="dark">
+        <div class="sidebar-brand border-bottom border-secondary">
             <a href="<?= URL ?>alumnos" class="brand-link">
                 <i class="bi bi-mortarboard-fill text-primary fs-4 ms-2 me-2"></i>
-                <span class="brand-text fw-bold">Control Escolar</span>
+                <span class="brand-text fw-bold text-white">Control Escolar</span>
             </a>
         </div>
         <div class="sidebar-wrapper">
@@ -102,6 +146,7 @@
         </div>
     </aside>
 
+    <!-- Contenido principal -->
     <main class="app-main">
         <div class="app-content pt-4">
             <div class="container-fluid">
@@ -120,6 +165,7 @@
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+        // 1. Marcar enlace activo en el sidebar
         const currentUrl = window.location.href;
         document.querySelectorAll('.sidebar-menu .nav-link').forEach(link => {
             if (currentUrl.includes(link.getAttribute('href'))) {
@@ -127,21 +173,46 @@
             }
         });
 
-        if (typeof $.fn.DataTable !== 'undefined') {
-            $('table.table').each(function () {
-                $(this).addClass('table-bordered table-striped');
-                if (!$.fn.DataTable.isDataTable(this)) {
-                    $(this).DataTable({
-                        language: {
-                            url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json'
-                        },
-                        pageLength: 10,
-                        responsive: true,
-                        order: []
-                    });
+        // 2. Convertir enlaces y botones sin clase Bootstrap en botones estilizados
+        document.querySelectorAll('.app-main a, .app-main button, .app-main input[type="submit"]').forEach(el => {
+            if (el.closest('.pagination') || el.closest('.dataTables_paginate')) return;
+            const text = el.textContent.trim().toLowerCase() || (el.value || '').toLowerCase();
+
+            if (!el.classList.contains('btn')) {
+                if (text.includes('nuevo') || text.includes('crear') || text.includes('agregar') || text.includes('registrar')) {
+                    el.classList.add('btn', 'btn-primary', 'btn-sm');
+                } else if (text.includes('guardar') || text.includes('actualizar')) {
+                    el.classList.add('btn', 'btn-success');
+                } else if (text.includes('editar') || text.includes('modificar')) {
+                    el.classList.add('btn', 'btn-warning', 'btn-sm', 'text-dark');
+                } else if (text.includes('eliminar') || text.includes('borrar')) {
+                    el.classList.add('btn', 'btn-danger', 'btn-sm');
+                } else if (text.includes('ver') || text.includes('detalle') || text.includes('mostrar')) {
+                    el.classList.add('btn', 'btn-info', 'btn-sm', 'text-dark');
+                } else if (text.includes('cancelar') || text.includes('volver') || text.includes('regresar')) {
+                    el.classList.add('btn', 'btn-secondary', 'btn-sm');
                 }
-            });
-        }
+            }
+        });
+
+        // 3. Aplicar clases Bootstrap y DataTables a TODAS las tablas
+        $('table').each(function () {
+            if (!$(this).hasClass('table')) {
+                $(this).addClass('table');
+            }
+            $(this).addClass('table-dark table-bordered table-striped table-hover align-middle');
+
+            if (typeof $.fn.DataTable !== 'undefined' && !$.fn.DataTable.isDataTable(this)) {
+                $(this).DataTable({
+                    language: {
+                        url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json'
+                    },
+                    pageLength: 10,
+                    responsive: true,
+                    order: []
+                });
+            }
+        });
     });
 </script>
 </body>
