@@ -39,37 +39,40 @@
             margin: 0;
             color: #1e293b;
         }
-        /* Tablas bien organizadas */
+        /* Tablas con divisiones marcadas en filas y columnas */
         table.table {
             width: 100% !important;
-            border-collapse: collapse;
+            border-collapse: collapse !important;
+            border: 1px solid #cbd5e1 !important;
             margin-top: 0.5rem !important;
         }
         table.table thead th {
-            background-color: #f8fafc !important;
-            color: #334155 !important;
-            font-weight: 600;
+            background-color: #e2e8f0 !important;
+            color: #1e293b !important;
+            font-weight: 700;
             font-size: 0.82rem;
             text-transform: uppercase;
             letter-spacing: 0.03em;
-            border-bottom: 2px solid #e2e8f0 !important;
+            border: 1px solid #cbd5e1 !important;
             padding: 0.75rem 0.9rem !important;
             white-space: nowrap;
         }
         table.table tbody td {
+            border: 1px solid #cbd5e1 !important;
             padding: 0.7rem 0.9rem !important;
             vertical-align: middle;
             font-size: 0.9rem;
-            border-bottom: 1px solid #f1f5f9;
+        }
+        table.table tbody tr:nth-child(even) {
+            background-color: #f8fafc !important;
         }
         table.table tbody tr:hover {
-            background-color: #f8fafc !important;
+            background-color: #eff6ff !important;
         }
     </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
 <div class="app-wrapper">
-    <!-- Barra superior minimalista (solo botón para desplegar/ocultar panel lateral) -->
     <nav class="app-header navbar navbar-expand bg-body">
         <div class="container-fluid">
             <ul class="navbar-nav">
@@ -85,7 +88,6 @@
         </div>
     </nav>
 
-    <!-- Panel lateral desplegable AdminLTE -->
     <aside class="app-sidebar bg-dark shadow" data-bs-theme="dark">
         <div class="sidebar-brand">
             <a href="<?= URL ?>alumnos" class="brand-link">
@@ -100,7 +102,6 @@
         </div>
     </aside>
 
-    <!-- Contenido principal -->
     <main class="app-main">
         <div class="app-content pt-4">
             <div class="container-fluid">
@@ -128,6 +129,7 @@
 
         if (typeof $.fn.DataTable !== 'undefined') {
             $('table.table').each(function () {
+                $(this).addClass('table-bordered table-striped');
                 if (!$.fn.DataTable.isDataTable(this)) {
                     $(this).DataTable({
                         language: {
