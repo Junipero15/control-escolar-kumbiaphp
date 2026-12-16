@@ -1,0 +1,37 @@
+<?php View::content() ?>
+<?= Form::open() ?>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Clave:', 'departamento.clave', 'class="form-label"') ?>
+            <?= Form::text('departamento.clave', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Extensión:', 'departamento.extension', 'class="form-label"') ?>
+            <?= Form::text('departamento.extension', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Estatus:', 'departamento.activo', 'class="form-label"') ?>
+            <?= Form::select('departamento.activo', ['1' => 'Activo', '0' => 'Inactivo'], 'class="form-select"') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Nombre:', 'departamento.nombre', 'class="form-label"') ?>
+            <?= Form::text('departamento.nombre', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Ubicación:', 'departamento.ubicacion', 'class="form-label"') ?>
+            <?= Form::text('departamento.ubicacion', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Correo:', 'departamento.correo', 'class="form-label"') ?>
+            <?= Form::email('departamento.correo', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-12 mb-3">
+            <?= Form::label('Descripción:', 'departamento.descripcion', 'class="form-label"') ?>
+            <?= Form::textarea('departamento.descripcion', 'class="form-control" rows="2" required') ?>
+        </div>
+    </div>
+    <div class="mt-3">
+        <?= Form::submit('Guardar', 'class="btn btn-primary"') ?>
+        <?= Html::link('departamentos', 'Cancelar', 'class="btn btn-secondary"') ?>
+    </div>
+<?= Form::close() ?>

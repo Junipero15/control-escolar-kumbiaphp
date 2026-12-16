@@ -1,0 +1,23 @@
+<div class="row align-items-center">
+    <div class="col-md-3 text-center mb-3">
+        <?php if (!empty($persona->foto)): ?>
+            <?= Html::img("upload/{$persona->foto}", 'Fotografía', 'class="img-thumbnail rounded" style="max-width: 180px;"') ?>
+        <?php else: ?>
+            <div class="border rounded p-4 text-secondary">
+                <i class="bi bi-person-bounding-box fs-1"></i>
+                <p class="mb-0 mt-2">Sin fotografía</p>
+            </div>
+        <?php endif; ?>
+    </div>
+    <div class="col-md-9">
+        <table class="table table-bordered">
+            <tr><th style="width: 200px">Identificador</th><td><strong><?= $identificador ?></strong></td></tr>
+            <tr><th>Nombre Completo</th><td><?= "{$persona->nombre} {$persona->apellido_paterno} {$persona->apellido_materno}" ?></td></tr>
+            <tr><th>Fecha de nacimiento</th><td><?= $persona->fecha_nacimiento ?></td></tr>
+            <tr><th>Correo electrónico</th><td><?= $persona->correo ?></td></tr>
+            <tr><th>Teléfono</th><td><?= $persona->telefono ?></td></tr>
+            <tr><th>Datos académicos</th><td><?= $extra ?></td></tr>
+            <tr><th>Estatus</th><td><span class="badge text-bg-success"><?= isset($persona->estatus) ? $persona->estatus : ($persona->activo ? 'Activo' : 'Inactivo') ?></span></td></tr>
+        </table>
+    </div>
+</div>

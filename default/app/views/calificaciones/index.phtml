@@ -1,0 +1,37 @@
+<?php View::content() ?>
+<h1>Calificaciones</h1>
+<?= Html::link('calificaciones/crear', 'Nueva Calificación') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>Folio</th>
+        <th>Alumno</th>
+        <th>Materia</th>
+        <th>Unidad</th>
+        <th>Calificación</th>
+        <th>Tipo</th>
+        <th>Oportunidad</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($calificaciones as $cal): ?>
+        <tr>
+            <td><?= $cal->getInscripcion()->folio ?></td>
+            <td><?= "{$cal->getInscripcion()->getAlumno()->nombre} {$cal->getInscripcion()->getAlumno()->apellido_paterno}" ?></td>
+            <td><?= $cal->getInscripcion()->getGrupo()->getMateria()->nombre ?></td>
+            <td><?= $cal->unidad ?></td>
+            <td><?= $cal->calificacion ?></td>
+            <td><?= $cal->tipo_evaluacion ?></td>
+            <td><?= $cal->oportunidad ?></td>
+            <td><?= $cal->fecha_evaluacion ?></td>
+            <td>
+                <?= Html::link("calificaciones/ver/{$cal->id}", 'Ver') ?> |
+                <?= Html::link("calificaciones/editar/{$cal->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

@@ -1,0 +1,37 @@
+<?php View::content() ?>
+<?= Form::open() ?>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Inscripción (Folio):', 'calificacion.inscripcion_id', 'class="form-label"') ?>
+            <?= Form::dbSelect('calificacion.inscripcion_id', 'folio', ['inscripciones', 'find'], '- Seleccione una inscripción -', 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Unidad:', 'calificacion.unidad', 'class="form-label"') ?>
+            <?= Form::number('calificacion.unidad', 'class="form-control" min="1" max="10" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Calificación (0 - 100):', 'calificacion.calificacion', 'class="form-label"') ?>
+            <?= Form::number('calificacion.calificacion', 'class="form-control" step="0.01" min="0" max="100" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Fecha de evaluación:', 'calificacion.fecha_evaluacion', 'class="form-label"') ?>
+            <?= Form::date('calificacion.fecha_evaluacion', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Tipo de evaluación:', 'calificacion.tipo_evaluacion', 'class="form-label"') ?>
+            <?= Form::select('calificacion.tipo_evaluacion', ['Ordinaria' => 'Ordinaria', 'Regularización' => 'Regularización', 'Extraordinaria' => 'Extraordinaria'], 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Oportunidad:', 'calificacion.oportunidad', 'class="form-label"') ?>
+            <?= Form::number('calificacion.oportunidad', 'class="form-control" min="1" max="3" required') ?>
+        </div>
+        <div class="col-md-12 mb-3">
+            <?= Form::label('Observaciones:', 'calificacion.observaciones', 'class="form-label"') ?>
+            <?= Form::textarea('calificacion.observaciones', 'class="form-control" rows="2"') ?>
+        </div>
+    </div>
+    <div class="mt-3">
+        <?= Form::submit('Guardar', 'class="btn btn-primary"') ?>
+        <?= Html::link('calificaciones', 'Cancelar', 'class="btn btn-secondary"') ?>
+    </div>
+<?= Form::close() ?>

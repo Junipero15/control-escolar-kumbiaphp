@@ -1,0 +1,19 @@
+<?php View::content() ?>
+<div class="card card-info card-outline">
+    <div class="card-header"><h3 class="card-title">Detalle de Carrera</h3></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th style="width: 200px">Clave</th><td><?= $carrera->clave ?></td></tr>
+            <tr><th>Nombre</th><td><?= $carrera->nombre ?></td></tr>
+            <tr><th>Abreviatura</th><td><?= $carrera->abreviatura ?></td></tr>
+            <tr><th>Descripción</th><td><?= $carrera->descripcion ?></td></tr>
+            <tr><th>Duración</th><td><?= $carrera->duracion ?> semestres</td></tr>
+            <tr><th>Créditos</th><td><?= $carrera->creditos ?></td></tr>
+            <tr><th>Estatus</th><td><?= $carrera->activa ? 'Activa' : 'Inactiva' ?></td></tr>
+        </table>
+    </div>
+    <div class="card-footer">
+        <?= Html::link("carreras/editar/{$carrera->id}", '<i class="bi bi-pencil"></i> Editar', 'class="btn btn-warning"') ?>
+        <?= Html::link('carreras', 'Regresar', 'class="btn btn-secondary"') ?>
+    </div>
+</div>

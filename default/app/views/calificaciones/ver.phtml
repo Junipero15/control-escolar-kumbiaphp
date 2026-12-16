@@ -1,0 +1,27 @@
+<?php View::content() ?>
+<?php
+$inscripcion = $calificacion->getInscripcion();
+$alumno = $inscripcion->getAlumno();
+$grupo = $inscripcion->getGrupo();
+$materia = $grupo->getMateria();
+?>
+<div class="card card-info card-outline">
+    <div class="card-header"><h3 class="card-title">Detalle de Calificación</h3></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th style="width: 220px">Folio inscripción</th><td><strong><?= $inscripcion->folio ?></strong></td></tr>
+            <tr><th>Alumno</th><td><?= "{$alumno->numero_control} - {$alumno->nombre} {$alumno->apellido_paterno} {$alumno->apellido_materno}" ?></td></tr>
+            <tr><th>Grupo y Materia</th><td><?= "{$grupo->clave} - {$materia->nombre}" ?></td></tr>
+            <tr><th>Unidad</th><td>Unidad <?= $calificacion->unidad ?></td></tr>
+            <tr><th>Calificación</th><td><strong><?= $calificacion->calificacion ?></strong></td></tr>
+            <tr><th>Fecha de evaluación</th><td><?= $calificacion->fecha_evaluacion ?></td></tr>
+            <tr><th>Tipo de evaluación</th><td><?= $calificacion->tipo_evaluacion ?></td></tr>
+            <tr><th>Oportunidad</th><td><?= $calificacion->oportunidad ?></td></tr>
+            <tr><th>Observaciones</th><td><?= $calificacion->observaciones ?: 'Sin observaciones' ?></td></tr>
+        </table>
+    </div>
+    <div class="card-footer">
+        <?= Html::link("calificaciones/editar/{$calificacion->id}", '<i class="bi bi-pencil"></i> Editar', 'class="btn btn-warning"') ?>
+        <?= Html::link('calificaciones', 'Regresar', 'class="btn btn-secondary"') ?>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+<?php View::content() ?>
+<h1>Carreras</h1>
+<?= Html::link('carreras/crear', 'Nueva Carrera') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Abreviatura</th>
+        <th>Duración</th>
+        <th>Créditos</th>
+        <th>Activa</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($carreras as $c): ?>
+        <tr>
+            <td><?= $c->clave ?></td>
+            <td><?= $c->nombre ?></td>
+            <td><?= $c->abreviatura ?></td>
+            <td><?= $c->duracion ?></td>
+            <td><?= $c->creditos ?></td>
+            <td><?= $c->activa ? 'Sí' : 'No' ?></td>
+            <td>
+                <?= Html::link("carreras/ver/{$c->id}", 'Ver') ?> |
+                <?= Html::link("carreras/editar/{$c->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

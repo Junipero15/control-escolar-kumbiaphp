@@ -1,0 +1,41 @@
+<?php View::content() ?>
+<?= Form::open() ?>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Folio:', 'inscripcion.folio', 'class="form-label"') ?>
+            <?= Form::text('inscripcion.folio', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Alumno:', 'inscripcion.alumno_id', 'class="form-label"') ?>
+            <?= Form::dbSelect('inscripcion.alumno_id', 'nombre', ['alumnos', 'find'], '- Seleccione un alumno -', 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Grupo:', 'inscripcion.grupo_id', 'class="form-label"') ?>
+            <?= Form::dbSelect('inscripcion.grupo_id', 'clave', ['grupos', 'find'], '- Seleccione un grupo -', 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Fecha de inscripción:', 'inscripcion.fecha_inscripcion', 'class="form-label"') ?>
+            <?= Form::date('inscripcion.fecha_inscripcion', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Tipo de curso:', 'inscripcion.tipo_curso', 'class="form-label"') ?>
+            <?= Form::select('inscripcion.tipo_curso', ['Ordinario' => 'Ordinario', 'Repetición' => 'Repetición', 'Especial' => 'Especial'], 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Estatus:', 'inscripcion.estatus', 'class="form-label"') ?>
+            <?= Form::select('inscripcion.estatus', ['Inscrito' => 'Inscrito', 'Baja' => 'Baja', 'Aprobado' => 'Aprobado', 'Reprobado' => 'Reprobado'], 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Fecha de baja (opcional):', 'inscripcion.fecha_baja', 'class="form-label"') ?>
+            <?= Form::date('inscripcion.fecha_baja', 'class="form-control"') ?>
+        </div>
+        <div class="col-md-12 mb-3">
+            <?= Form::label('Observaciones:', 'inscripcion.observaciones', 'class="form-label"') ?>
+            <?= Form::textarea('inscripcion.observaciones', 'class="form-control" rows="2"') ?>
+        </div>
+    </div>
+    <div class="mt-3">
+        <?= Form::submit('Guardar', 'class="btn btn-primary"') ?>
+        <?= Html::link('inscripciones', 'Cancelar', 'class="btn btn-secondary"') ?>
+    </div>
+<?= Form::close() ?>

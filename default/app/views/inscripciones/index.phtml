@@ -1,0 +1,35 @@
+<?php View::content() ?>
+<h1>Inscripciones</h1>
+<?= Html::link('inscripciones/crear', 'Nueva Inscripción') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>Folio</th>
+        <th>Alumno</th>
+        <th>Grupo</th>
+        <th>Materia</th>
+        <th>Tipo curso</th>
+        <th>Fecha</th>
+        <th>Estatus</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($inscripciones as $i): ?>
+        <tr>
+            <td><?= $i->folio ?></td>
+            <td><?= "{$i->getAlumno()->numero_control} - {$i->getAlumno()->nombre} {$i->getAlumno()->apellido_paterno}" ?></td>
+            <td><?= $i->getGrupo()->clave ?></td>
+            <td><?= $i->getGrupo()->getMateria()->nombre ?></td>
+            <td><?= $i->tipo_curso ?></td>
+            <td><?= $i->fecha_inscripcion ?></td>
+            <td><?= $i->estatus ?></td>
+            <td>
+                <?= Html::link("inscripciones/ver/{$i->id}", 'Ver') ?> |
+                <?= Html::link("inscripciones/editar/{$i->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

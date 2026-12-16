@@ -1,0 +1,35 @@
+<?php View::content() ?>
+<h1>Aulas</h1>
+<?= Html::link('aulas/crear', 'Nueva Aula') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Edificio</th>
+        <th>Capacidad</th>
+        <th>Tipo</th>
+        <th>Proyector</th>
+        <th>Activa</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($aulas as $au): ?>
+        <tr>
+            <td><?= $au->clave ?></td>
+            <td><?= $au->nombre ?></td>
+            <td><?= $au->edificio ?></td>
+            <td><?= $au->capacidad ?></td>
+            <td><?= $au->tipo ?></td>
+            <td><?= $au->proyector ? 'Sí' : 'No' ?></td>
+            <td><?= $au->activa ? 'Sí' : 'No' ?></td>
+            <td>
+                <?= Html::link("aulas/ver/{$au->id}", 'Ver') ?> |
+                <?= Html::link("aulas/editar/{$au->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

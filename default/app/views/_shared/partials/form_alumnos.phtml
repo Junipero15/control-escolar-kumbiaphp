@@ -1,0 +1,62 @@
+<?php View::content() ?>
+<?= Form::openMultipart() ?>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Número de control:', 'alumno.numero_control', 'class="form-label"') ?>
+            <?= Form::text('alumno.numero_control', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Semestre:', 'alumno.semestre', 'class="form-label"') ?>
+            <?= Form::number('alumno.semestre', 'class="form-control" min="1" max="12" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Estatus:', 'alumno.estatus', 'class="form-label"') ?>
+            <?= Form::select('alumno.estatus', [
+                    'Activo' => 'Activo',
+                    'Baja temporal' => 'Baja temporal',
+                    'Baja definitiva' => 'Baja definitiva',
+                    'Egresado' => 'Egresado'
+            ], 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Nombre:', 'alumno.nombre', 'class="form-label"') ?>
+            <?= Form::text('alumno.nombre', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Apellido Paterno:', 'alumno.apellido_paterno', 'class="form-label"') ?>
+            <?= Form::text('alumno.apellido_paterno', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Apellido Materno:', 'alumno.apellido_materno', 'class="form-label"') ?>
+            <?= Form::text('alumno.apellido_materno', 'class="form-control"') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Fecha de nacimiento:', 'alumno.fecha_nacimiento', 'class="form-label"') ?>
+            <?= Form::date('alumno.fecha_nacimiento', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Fecha de ingreso:', 'alumno.fecha_ingreso', 'class="form-label"') ?>
+            <?= Form::date('alumno.fecha_ingreso', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Teléfono:', 'alumno.telefono', 'class="form-label"') ?>
+            <?= Form::text('alumno.telefono', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Correo electrónico:', 'alumno.correo', 'class="form-label"') ?>
+            <?= Form::email('alumno.correo', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Carrera:', 'alumno.carrera_id', 'class="form-label"') ?>
+            <?= Form::dbSelect('alumno.carrera_id', 'nombre', ['carreras', 'find'], '- Seleccione una carrera -', 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-12 mb-3">
+            <?= Form::label('Fotografía (JPG/PNG):', 'foto', 'class="form-label"') ?>
+            <?= Form::file('foto', 'class="form-control"') ?>
+        </div>
+    </div>
+    <div class="mt-3">
+        <?= Form::submit('Guardar', 'class="btn btn-primary"') ?>
+        <?= Html::link('alumnos', 'Cancelar', 'class="btn btn-secondary"') ?>
+    </div>
+<?= Form::close() ?>

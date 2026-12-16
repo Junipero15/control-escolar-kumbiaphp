@@ -1,0 +1,20 @@
+<?php View::content() ?>
+<div class="card card-info card-outline">
+    <div class="card-header"><h3 class="card-title">Detalle de Aula</h3></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th style="width: 200px">Clave</th><td><?= $aula->clave ?></td></tr>
+            <tr><th>Nombre</th><td><?= $aula->nombre ?></td></tr>
+            <tr><th>Edificio</th><td><?= $aula->edificio ?></td></tr>
+            <tr><th>Capacidad</th><td><?= $aula->capacidad ?></td></tr>
+            <tr><th>Tipo</th><td><?= $aula->tipo ?></td></tr>
+            <tr><th>Proyector</th><td><?= $aula->proyector ? 'Sí' : 'No' ?></td></tr>
+            <tr><th>Observaciones</th><td><?= $aula->observaciones ?></td></tr>
+            <tr><th>Estatus</th><td><?= $aula->activa ? 'Activa' : 'Inactiva' ?></td></tr>
+        </table>
+    </div>
+    <div class="card-footer">
+        <?= Html::link("aulas/editar/{$aula->id}", '<i class="bi bi-pencil"></i> Editar', 'class="btn btn-warning"') ?>
+        <?= Html::link('aulas', 'Regresar', 'class="btn btn-secondary"') ?>
+    </div>
+</div>

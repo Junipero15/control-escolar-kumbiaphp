@@ -1,0 +1,21 @@
+<?php View::content() ?>
+<div class="card card-info card-outline">
+    <div class="card-header"><h3 class="card-title">Detalle de Materia</h3></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th style="width: 200px">Clave</th><td><?= $materia->clave ?></td></tr>
+            <tr><th>Nombre</th><td><?= $materia->nombre ?></td></tr>
+            <tr><th>Descripción</th><td><?= $materia->descripcion ?></td></tr>
+            <tr><th>Créditos</th><td><?= $materia->creditos ?></td></tr>
+            <tr><th>Horas teóricas</th><td><?= $materia->horas_teoricas ?></td></tr>
+            <tr><th>Horas prácticas</th><td><?= $materia->horas_practicas ?></td></tr>
+            <tr><th>Semestre</th><td><?= $materia->semestre ?>°</td></tr>
+            <tr><th>Carrera</th><td><?= $materia->getCarrera()->nombre ?></td></tr>
+            <tr><th>Estatus</th><td><?= $materia->activa ? 'Activa' : 'Inactiva' ?></td></tr>
+        </table>
+    </div>
+    <div class="card-footer">
+        <?= Html::link("materias/editar/{$materia->id}", '<i class="bi bi-pencil"></i> Editar', 'class="btn btn-warning"') ?>
+        <?= Html::link('materias', 'Regresar', 'class="btn btn-secondary"') ?>
+    </div>
+</div>

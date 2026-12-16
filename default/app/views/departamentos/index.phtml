@@ -1,0 +1,33 @@
+<?php View::content() ?>
+<h1>Departamentos</h1>
+<?= Html::link('departamentos/crear', 'Nuevo Departamento') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Ubicación</th>
+        <th>Extensión</th>
+        <th>Correo</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($departamentos as $d): ?>
+        <tr>
+            <td><?= $d->clave ?></td>
+            <td><?= $d->nombre ?></td>
+            <td><?= $d->ubicacion ?></td>
+            <td><?= $d->extension ?></td>
+            <td><?= $d->correo ?></td>
+            <td><?= $d->activo ? 'Sí' : 'No' ?></td>
+            <td>
+                <?= Html::link("departamentos/ver/{$d->id}", 'Ver') ?> |
+                <?= Html::link("departamentos/editar/{$d->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

@@ -1,0 +1,5 @@
+.idea/
+/default/app/temp/cache/*
+/default/app/temp/logs/*
+!/default/app/temp/cache/.gitkeep
+!/default/app/temp/logs/.gitkeep

@@ -1,0 +1,15 @@
+<?php View::content() ?>
+<div class="card card-info card-outline">
+    <div class="card-header"><h3 class="card-title">Expediente del Docente</h3></div>
+    <div class="card-body">
+        <?php View::partial('ficha', NULL, [
+                'persona' => $docente,
+                'identificador' => "No. Empleado: {$docente->numero_empleado}",
+                'extra' => "Grado: {$docente->grado_academico} | Departamento: {$docente->getDepartamento()->nombre}"
+        ]) ?>
+    </div>
+    <div class="card-footer">
+        <?= Html::link("docentes/editar/{$docente->id}", '<i class="bi bi-pencil"></i> Editar', 'class="btn btn-warning"') ?>
+        <?= Html::link('docentes', 'Regresar', 'class="btn btn-secondary"') ?>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<?php View::content() ?>
+<?php
+$alumno = $inscripcion->getAlumno();
+$grupo = $inscripcion->getGrupo();
+$materia = $grupo->getMateria();
+$docente = $grupo->getDocente();
+$periodo = $grupo->getPeriodo();
+?>
+<div class="card card-info card-outline">
+    <div class="card-header"><h3 class="card-title">Detalle de Inscripción</h3></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th style="width: 220px">Folio</th><td><strong><?= $inscripcion->folio ?></strong></td></tr>
+            <tr><th>Alumno</th><td><?= "{$alumno->numero_control} - {$alumno->nombre} {$alumno->apellido_paterno} {$alumno->apellido_materno}" ?></td></tr>
+            <tr><th>Grupo y Periodo</th><td><?= "{$grupo->clave} ({$periodo->nombre})" ?></td></tr>
+            <tr><th>Materia</th><td><?= "{$materia->clave} - {$materia->nombre}" ?></td></tr>
+            <tr><th>Docente</th><td><?= "{$docente->nombre} {$docente->apellido_paterno}" ?></td></tr>
+            <tr><th>Fecha de inscripción</th><td><?= $inscripcion->fecha_inscripcion ?></td></tr>
+            <tr><th>Tipo de curso</th><td><?= $inscripcion->tipo_curso ?></td></tr>
+            <tr><th>Estatus</th><td><?= $inscripcion->estatus ?></td></tr>
+            <tr><th>Fecha de baja</th><td><?= $inscripcion->fecha_baja ?: 'N/A' ?></td></tr>
+            <tr><th>Observaciones</th><td><?= $inscripcion->observaciones ?: 'Sin observaciones' ?></td></tr>
+        </table>
+    </div>
+    <div class="card-footer">
+        <?= Html::link("inscripciones/editar/{$inscripcion->id}", '<i class="bi bi-pencil"></i> Editar', 'class="btn btn-warning"') ?>
+        <?= Html::link('inscripciones', 'Regresar', 'class="btn btn-secondary"') ?>
+    </div>
+</div>

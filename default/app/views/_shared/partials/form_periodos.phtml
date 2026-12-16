@@ -1,0 +1,37 @@
+<?php View::content() ?>
+<?= Form::open() ?>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Clave:', 'periodo.clave', 'class="form-label"') ?>
+            <?= Form::text('periodo.clave', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-5 mb-3">
+            <?= Form::label('Nombre:', 'periodo.nombre', 'class="form-label"') ?>
+            <?= Form::text('periodo.nombre', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Estatus:', 'periodo.activo', 'class="form-label"') ?>
+            <?= Form::select('periodo.activo', ['1' => 'Activo', '0' => 'Inactivo'], 'class="form-select"') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Fecha de inicio:', 'periodo.fecha_inicio', 'class="form-label"') ?>
+            <?= Form::date('periodo.fecha_inicio', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Fecha de fin:', 'periodo.fecha_fin', 'class="form-label"') ?>
+            <?= Form::date('periodo.fecha_fin', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Inicio de inscripciones:', 'periodo.inicio_inscripciones', 'class="form-label"') ?>
+            <?= Form::date('periodo.inicio_inscripciones', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-6 mb-3">
+            <?= Form::label('Fin de inscripciones:', 'periodo.fin_inscripciones', 'class="form-label"') ?>
+            <?= Form::date('periodo.fin_inscripciones', 'class="form-control" required') ?>
+        </div>
+    </div>
+    <div class="mt-3">
+        <?= Form::submit('Guardar', 'class="btn btn-primary"') ?>
+        <?= Html::link('periodos', 'Cancelar', 'class="btn btn-secondary"') ?>
+    </div>
+<?= Form::close() ?>

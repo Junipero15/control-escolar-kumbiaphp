@@ -1,0 +1,39 @@
+<?php View::content() ?>
+<h1>Grupos</h1>
+<?= Html::link('grupos/crear', 'Nuevo Grupo') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>Clave</th>
+        <th>Materia</th>
+        <th>Docente</th>
+        <th>Periodo</th>
+        <th>Aula</th>
+        <th>Turno</th>
+        <th>Horario</th>
+        <th>Cupo</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($grupos as $g): ?>
+        <tr>
+            <td><?= $g->clave ?></td>
+            <td><?= $g->getMateria()->nombre ?></td>
+            <td><?= "{$g->getDocente()->nombre} {$g->getDocente()->apellido_paterno}" ?></td>
+            <td><?= $g->getPeriodo()->clave ?></td>
+            <td><?= $g->getAula()->nombre ?></td>
+            <td><?= $g->turno ?></td>
+            <td><?= "{$g->dias} ({$g->hora_inicio} - {$g->hora_fin})" ?></td>
+            <td><?= $g->cupo ?></td>
+            <td><?= $g->activo ? 'Sí' : 'No' ?></td>
+            <td>
+                <?= Html::link("grupos/ver/{$g->id}", 'Ver') ?> |
+                <?= Html::link("grupos/editar/{$g->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

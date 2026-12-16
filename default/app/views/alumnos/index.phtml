@@ -1,0 +1,31 @@
+<?php View::content() ?>
+<h1>Alumnos</h1>
+<?= Html::link('alumnos/crear', 'Nuevo Alumno') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>No. Control</th>
+        <th>Nombre Completo</th>
+        <th>Semestre</th>
+        <th>Carrera</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($alumnos as $a): ?>
+        <tr>
+            <td><?= $a->numero_control ?></td>
+            <td><?= "{$a->nombre} {$a->apellido_paterno} {$a->apellido_materno}" ?></td>
+            <td><?= $a->semestre ?></td>
+            <td><?= $a->getCarrera()->nombre ?></td>
+            <td><?= $a->activo ? 'Sí' : 'No' ?></td>
+            <td>
+                <?= Html::link("alumnos/ver/{$a->id}", 'Ver') ?> |
+                <?= Html::link("alumnos/editar/{$a->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

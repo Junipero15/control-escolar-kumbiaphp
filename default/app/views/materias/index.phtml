@@ -1,0 +1,35 @@
+<?php View::content() ?>
+<h1>Materias</h1>
+<?= Html::link('materias/crear', 'Nueva Materia') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Créditos</th>
+        <th>HT / HP</th>
+        <th>Semestre</th>
+        <th>Carrera</th>
+        <th>Activa</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($materias as $m): ?>
+        <tr>
+            <td><?= $m->clave ?></td>
+            <td><?= $m->nombre ?></td>
+            <td><?= $m->creditos ?></td>
+            <td><?= "{$m->horas_teoricas} / {$m->horas_practicas}" ?></td>
+            <td><?= $m->semestre ?></td>
+            <td><?= $m->getCarrera()->nombre ?></td>
+            <td><?= $m->activa ? 'Sí' : 'No' ?></td>
+            <td>
+                <?= Html::link("materias/ver/{$m->id}", 'Ver') ?> |
+                <?= Html::link("materias/editar/{$m->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

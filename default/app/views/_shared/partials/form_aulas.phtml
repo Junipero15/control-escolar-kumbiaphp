@@ -1,0 +1,41 @@
+<?php View::content() ?>
+<?= Form::open() ?>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Clave:', 'aula.clave', 'class="form-label"') ?>
+            <?= Form::text('aula.clave', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Nombre:', 'aula.nombre', 'class="form-label"') ?>
+            <?= Form::text('aula.nombre', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-4 mb-3">
+            <?= Form::label('Edificio:', 'aula.edificio', 'class="form-label"') ?>
+            <?= Form::text('aula.edificio', 'class="form-control" required') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Capacidad:', 'aula.capacidad', 'class="form-label"') ?>
+            <?= Form::number('aula.capacidad', 'class="form-control" min="1" required') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Tipo:', 'aula.tipo', 'class="form-label"') ?>
+            <?= Form::select('aula.tipo', ['Aula' => 'Aula', 'Laboratorio' => 'Laboratorio', 'Auditorio' => 'Auditorio'], 'class="form-select" required') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Proyector:', 'aula.proyector', 'class="form-label"') ?>
+            <?= Form::select('aula.proyector', ['1' => 'Sí', '0' => 'No'], 'class="form-select"') ?>
+        </div>
+        <div class="col-md-3 mb-3">
+            <?= Form::label('Estatus:', 'aula.activa', 'class="form-label"') ?>
+            <?= Form::select('aula.activa', ['1' => 'Activa', '0' => 'Inactiva'], 'class="form-select"') ?>
+        </div>
+        <div class="col-md-12 mb-3">
+            <?= Form::label('Observaciones:', 'aula.observaciones', 'class="form-label"') ?>
+            <?= Form::textarea('aula.observaciones', 'class="form-control" rows="2"') ?>
+        </div>
+    </div>
+    <div class="mt-3">
+        <?= Form::submit('Guardar', 'class="btn btn-primary"') ?>
+        <?= Html::link('aulas', 'Cancelar', 'class="btn btn-secondary"') ?>
+    </div>
+<?= Form::close() ?>

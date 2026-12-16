@@ -1,0 +1,28 @@
+<?php View::content() ?>
+<?php
+$materia = $grupo->getMateria();
+$docente = $grupo->getDocente();
+$periodo = $grupo->getPeriodo();
+$aula = $grupo->getAula();
+?>
+<div class="card card-info card-outline">
+    <div class="card-header"><h3 class="card-title">Detalle del Grupo <?= $grupo->clave ?></h3></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th style="width: 200px">Clave</th><td><?= $grupo->clave ?></td></tr>
+            <tr><th>Materia</th><td><?= "{$materia->clave} - {$materia->nombre}" ?></td></tr>
+            <tr><th>Docente</th><td><?= "{$docente->numero_empleado} - {$docente->nombre} {$docente->apellido_paterno} {$docente->apellido_materno}" ?></td></tr>
+            <tr><th>Periodo</th><td><?= $periodo->nombre ?></td></tr>
+            <tr><th>Aula</th><td><?= $aula->nombre ?></td></tr>
+            <tr><th>Turno</th><td><?= $grupo->turno ?></td></tr>
+            <tr><th>Días</th><td><?= $grupo->dias ?></td></tr>
+            <tr><th>Horario</th><td><?= "{$grupo->hora_inicio} a {$grupo->hora_fin}" ?></td></tr>
+            <tr><th>Cupo</th><td><?= $grupo->cupo ?></td></tr>
+            <tr><th>Estatus</th><td><?= $grupo->activo ? 'Activo' : 'Inactivo' ?></td></tr>
+        </table>
+    </div>
+    <div class="card-footer">
+        <?= Html::link("grupos/editar/{$grupo->id}", '<i class="bi bi-pencil"></i> Editar', 'class="btn btn-warning"') ?>
+        <?= Html::link('grupos', 'Regresar', 'class="btn btn-secondary"') ?>
+    </div>
+</div>

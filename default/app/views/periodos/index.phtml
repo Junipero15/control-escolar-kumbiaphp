@@ -1,0 +1,33 @@
+<?php View::content() ?>
+<h1>Periodos</h1>
+<?= Html::link('periodos/crear', 'Nuevo Periodo') ?>
+
+<table>
+    <thead>
+    <tr>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Inscripciones</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($periodos as $p): ?>
+        <tr>
+            <td><?= $p->clave ?></td>
+            <td><?= $p->nombre ?></td>
+            <td><?= $p->fecha_inicio ?></td>
+            <td><?= $p->fecha_fin ?></td>
+            <td><?= "{$p->inicio_inscripciones} al {$p->fin_inscripciones}" ?></td>
+            <td><?= $p->activo ? 'Sí' : 'No' ?></td>
+            <td>
+                <?= Html::link("periodos/ver/{$p->id}", 'Ver') ?> |
+                <?= Html::link("periodos/editar/{$p->id}", 'Editar') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

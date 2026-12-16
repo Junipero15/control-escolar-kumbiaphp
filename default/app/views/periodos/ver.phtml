@@ -1,0 +1,19 @@
+<?php View::content() ?>
+<div class="card card-info card-outline">
+    <div class="card-header"><h3 class="card-title">Detalle de Periodo</h3></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th style="width: 220px">Clave</th><td><?= $periodo->clave ?></td></tr>
+            <tr><th>Nombre</th><td><?= $periodo->nombre ?></td></tr>
+            <tr><th>Fecha de inicio</th><td><?= $periodo->fecha_inicio ?></td></tr>
+            <tr><th>Fecha de fin</th><td><?= $periodo->fecha_fin ?></td></tr>
+            <tr><th>Inicio de inscripciones</th><td><?= $periodo->inicio_inscripciones ?></td></tr>
+            <tr><th>Fin de inscripciones</th><td><?= $periodo->fin_inscripciones ?></td></tr>
+            <tr><th>Estatus</th><td><?= $periodo->activo ? 'Activo' : 'Inactivo' ?></td></tr>
+        </table>
+    </div>
+    <div class="card-footer">
+        <?= Html::link("periodos/editar/{$periodo->id}", '<i class="bi bi-pencil"></i> Editar', 'class="btn btn-warning"') ?>
+        <?= Html::link('periodos', 'Regresar', 'class="btn btn-secondary"') ?>
+    </div>
+</div>
